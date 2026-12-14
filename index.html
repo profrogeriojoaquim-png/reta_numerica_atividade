@@ -91,7 +91,7 @@
             color: #007b9e;
         }
         
-        /* NOVO: Estilos para as retas numéricas */
+        /* Estilos para as retas numéricas */
         .number-lines-section {
             margin-top: 25px;
             padding: 20px;
@@ -760,18 +760,18 @@
         return num.toFixed(2).replace(/\.?0+$/, '');
     }
 
+    // ✅ CORREÇÃO: Agora distribui os pontos UNIFORMEMENTE na reta
+    // Isso garante que a 1ª posição fique à esquerda, a 2ª no meio-esquerda, etc.
+    // independente do valor numérico
     function criarRetaNumerica(titulo, numeros, tipo) {
         if (numeros.length === 0) return '';
         
-        const valoresNumericos = numeros.map(obterValorNumerico);
-        const min = Math.min(...valoresNumericos);
-        const max = Math.max(...valoresNumericos);
-        const range = max - min || 1;
-        
+        const total = numeros.length;
         let pontosHTML = '';
+        
         numeros.forEach((num, index) => {
-            const valorNum = obterValorNumerico(num);
-            const posicao = ((valorNum - min) / range) * 100;
+            // Calcula posição uniforme: 0%, 25%, 50%, 75%, 100% (para 5 itens)
+            const posicao = (index / (total - 1)) * 100;
             const displayNum = formatarNumero(num);
             
             pontosHTML += `
@@ -865,7 +865,7 @@
         
         let html = '<div class="number-line-title">📏 Comparação Visual - Retas Numéricas</div>';
         
-        // Reta do aluno
+        // Reta do aluno (sempre mostra a ordem que ele colocou)
         html += criarRetaNumerica('Sua Resposta:', ordemAluno, estaCorreta ? 'correct' : 'student');
         
         // Se errou, mostrar também a reta correta
