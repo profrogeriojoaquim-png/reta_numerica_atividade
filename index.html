@@ -91,6 +91,1054 @@
             color: #007b9e;
         }
         
+        /* NOVO: Estilos para as retas numéricas */
+        .number-lines-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f5f8fa;
+            border-radius: 10px;
+            border: 2px solid #dde3e9;
+            display: none;
+        }
+        
+        .number-lines-section.show {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .number-line-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0b2a41;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .number-line-container {
+            margin-bottom: 25px;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .number-line-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3d5166;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .number-line {
+            position: relative;
+            height: 60px;
+            margin: 20px 40px;
+        }
+        
+        .number-line-axis {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #4a5b6b;
+            transform: translateY(-50%);
+        }
+        
+        .number-line-arrow-left,
+        .number-line-arrow-right {
+            position: absolute;
+            top: 50%;
+            width: 0;
+            height: 0;
+            transform: translateY(-50%);
+        }
+        
+        .number-line-arrow-left {
+            left: -10px;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 12px solid #4a5b6b;
+        }
+        
+        .number-line-arrow-right {
+            right: -10px;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 12px solid #4a5b6b;
+        }
+        
+        .number-point {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .number-point.student {
+            background: #ff9800;
+            color: #fff;
+            border: 3px solid #f57c00;
+        }
+        
+        .number-point.correct {
+            background: #2e7d32;
+            color: #fff;
+            border: 3px solid #1b5e20;
+        }
+        
+        .number-point.mismatch {
+            background: #c62828;
+            color: #fff;
+            border: 3px solid #8e0000;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.15); }
+        }
+        
+        .number-point-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: 600;
+            color: #3d5166;
+            white-space: nowrap;
+        }
+        
+        .comparison-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #3d5166;
+        }
+        
+        .legend-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+        
+        .legend-dot.student {
+            background: #ff9800;
+            border: 2px solid #f57c00;
+        }
+        
+        .legend-dot.correct {
+            background: #2e7d32;
+            border: 2px solid #1b5e20;
+        }
+        
+        .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 5px 0; justify-content: center; }
+        .btn { padding: 10px 28px; border: none; border-radius: 30px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; background: #e9edf4; color: #1a2a3a; }
+        .btn-success { background: #2e7d32; color: #fff; }
+        .btn-success:hover:not(:disabled) { background: #1b5e20; }
+        .btn-danger { background: #c62828; color: #fff; }
+        .btn-danger:hover:not(:disabled) { background: #8e0000; }
+        .btn-warning { background: #f9a825; color: #1a2a3a; }
+        .btn-warning:hover:not(:disabled) { background: #f57f17; }
+        .btn-primary { background: #007b9e; color: #fff; padding: 15px 40px; font-size: 16px; }
+        .btn-primary:hover { background: #005f7a; }
+        .btn-skip { background: #ff9800; color: #fff; }
+        .btn-skip:hover:not(:disabled) { background: #f57c00; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .feedback-box { margin-top: 18px; padding: 14px 18px; border-radius: 6px; border-left: 6px solid transparent; display: none; font-weight: 500; background: #f5f8fa; }
+        .feedback-box.show { display: block; }
+        .feedback-box.success { background: #e8f5e9; border-left-color: #2e7d32; color: #1e4620; }
+        .feedback-box.error { background: #fbeaea; border-left-color: #c62828; color: #5f1a1a; }
+        .feedback-box.info { background: #e3f2fd; border-left-color: #007b9e; color: #0d3a4f; }
+        
+        .navigation { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e6ed; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0; }
+        .stat-card { background: #f5f8fa; padding: 20px; border-radius: 10px; border-top: 4px solid #007b9e; }
+        .stat-card h3 { font-size: 36px; color: #007b9e; margin-bottom: 10px; }
+        .stat-card p { font-size: 14px; color: #3d5166; }
+        .stat-card.success { border-top-color: #2e7d32; }
+        .stat-card.success h3 { color: #2e7d32; }
+        .stat-card.warning { border-top-color: #f9a825; }
+        .stat-card.warning h3 { color: #f9a825; }
+        
+        .custom-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(3px); justify-content: center; align-items: center; z-index: 999; }
+        .custom-modal.show { display: flex; }
+        .modal-content { background: #fff; padding: 30px 35px; border-radius: 12px; max-width: 420px; width: 90%; border-top: 6px solid #007b9e; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2); animation: fadeModal 0.2s ease; text-align: center; }
+        @keyframes fadeModal { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .modal-content h3 { margin-bottom: 10px; color: #1a2a3a; font-size: 20px; }
+        .modal-content p { color: #4a5b6b; line-height: 1.6; margin-bottom: 25px; font-size: 15px; white-space: pre-line; }
+        .modal-btn { padding: 10px 30px; border: none; border-radius: 30px; background: #007b9e; color: #fff; font-weight: 600; cursor: pointer; margin: 0 5px; }
+        .modal-btn:hover { background: #005f7a; }
+        .modal-btn.cancel { background: #757575; }
+        .modal-btn.cancel:hover { background: #616161; }
+
+        .copyright { text-align: center; font-weight: 600; color: #1a2a3a; padding: 18px 0 6px; border-top: 1px solid #dee5ed; margin-top: 20px; font-size: 15px; }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 22px; }
+            .number-card { font-size: 20px; padding: 15px; }
+            .order-indicator { left: -25px; font-size: 16px; }
+            .progress-bar { width: 60%; }
+            .header { flex-direction: column; align-items: flex-start; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+            .number-line { margin: 20px 20px; }
+            .number-point { width: 30px; height: 30px; font-size: 12px; }
+            .comparison-legend { flex-direction: column; align-items: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <button class="btn-back" id="btnVoltar" onclick="solicitarVoltar()" style="display:none;">← Voltar ao Sistema</button>
+        <h1>📊 Em Ordem - Atividade de Ordenação</h1>
+        <div class="aluno-info" id="alunoInfo">Carregando...</div>
+    </div>
+
+    <!-- TELA INICIAL -->
+    <div id="screen-welcome" class="screen active">
+        <div class="welcome-box">
+            <h2>Bem-vindo à Atividade "Em Ordem"!</h2>
+            <p>Você irá trabalhar com <strong>10 níveis</strong> de ordenação numérica, organizando números do menor para o maior.</p>
+            <div class="descriptor">
+                <strong>🎯 Descritor EF06MA03:</strong> Resolver e elaborar problemas que envolvam cálculos com números naturais: adição, subtração, multiplicação, divisão e potenciação, por meio de estratégias diversas, utilizando conhecimentos sobre as propriedades das operações.
+            </div>
+            <p><strong>Como funciona:</strong></p>
+            <p>✅ Arraste os números para colocá-los em ordem crescente (menor no topo)<br>
+            💡 Clique em "Verificar" para testar sua resposta<br>
+            📏 Após verificar, veja a reta numérica comparativa<br>
+            ⭐ Acerte na primeira tentativa para ganhar 3 estrelas<br>
+            ⭐ Acerte em até 3 tentativas para ganhar 2 estrelas<br>
+            ⏭️ Você pode pular questões e voltar depois</p>
+            <button class="btn btn-primary" onclick="iniciarAtividade()" style="margin-top: 30px;">🚀 INICIAR ATIVIDADE</button>
+        </div>
+    </div>
+
+    <!-- TELA DE ATIVIDADE -->
+    <div id="screen-activity" class="screen">
+        <div class="progress-info">
+            <span class="progress-text">Nível <span id="currentLevel">1</span> de <span id="totalCount">10</span></span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+            </div>
+        </div>
+
+        <div id="activity-container"></div>
+
+        <div class="navigation">
+            <button class="btn btn-danger" onclick="solicitarEncerramento()">🏁 Encerrar Atividade</button>
+            <button class="btn btn-success" id="btn-next" onclick="proximoNivel()" style="display:none;">Próximo Nível →</button>
+        </div>
+    </div>
+
+    <!-- TELA FINAL -->
+    <div id="screen-final" class="screen">
+        <div class="results-box">
+            <h2>🎉 Atividade Concluída!</h2>
+            <p>Parabéns pelo seu esforço! Aqui está o resumo da sua sessão:</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card success">
+                    <h3 id="stat-acertos">0</h3>
+                    <p>Acertos</p>
+                </div>
+                <div class="stat-card warning">
+                    <h3 id="stat-puladas">0</h3>
+                    <p>Puladas</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-erros">0</h3>
+                    <p>Erros</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-total">10</h3>
+                    <p>Total de Níveis</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="location.reload()">🔄 Refazer Atividade</button>
+                <button class="btn btn-danger" onclick="solicitarVoltar()">← Voltar ao Sistema</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright">© Professor Rogério Joaquim Santana – SaciSabido</div>
+</div>
+
+<!-- MODAL PERSONALIZADO -->
+<div class="custom-modal" id="customModal">
+    <div class="modal-content">
+        <h3 id="modalTitle">Atenção</h3>
+        <p id="modalMessage">Mensagem personalizada.</p>
+        <div>
+            <button class="modal-btn" id="modalConfirmBtn">Confirmar</button>
+            <button class="modal-btn cancel" id="modalCancelBtn">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================================================
+    // CONFIGURAÇÃO SUPABASE
+    // ======================================================
+    const SUPABASE_URL = 'https://qmcqffnawtfaenyziwsn.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtY3FmZm5hd3RmYWVueXppd3NuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxNTM5NTMsImV4cCI6MjA4OTcyOTk1M30._CjaNoeJeQp-8s8Jt-dk3bJfktdEV97R5LhLnWgYrNc';
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const ALUNO_ID = urlParams.get('aluno_id');
+    const JOGO_ID = urlParams.get('jogo_id');
+    const TURMA_ID = urlParams.get('turma_id');
+    const TOKEN_PARAM = urlParams.get('token');
+    
+    let AUTH_TOKEN = SUPABASE_KEY;
+    if (TOKEN_PARAM) {
+        try {
+            const tokenData = JSON.parse(decodeURIComponent(TOKEN_PARAM));
+            if (tokenData.access_token) {
+                AUTH_TOKEN = tokenData.access_token;
+            }
+        } catch (e) {
+            console.warn('Erro ao decodificar token, usando chave anon:', e);
+        }
+    }
+    
+    let nomeAluno = "Estudante";
+    let niveisAtivos = [];
+    let nivelAtual = 0;
+    let tentativasPorNivel = {};
+    let statusNivel = {};
+    let acertos = 0, puladas = 0, erros = 0;
+    let detalhesErrosAtividade = [];
+
+    // Gerador de níveis com diferentes tipos de números
+    function gerarNiveis() {
+        const niveis = [
+            // Mundo 1: Números inteiros positivos
+            {
+                tipo: 'inteiros_positivos',
+                numeros: [15, 8, 23, 3, 19],
+                descricao: 'Números inteiros positivos'
+            },
+            {
+                tipo: 'inteiros_positivos',
+                numeros: [42, 7, 31, 18, 25],
+                descricao: 'Números inteiros positivos'
+            },
+            // Mundo 2: Decimais simples
+            {
+                tipo: 'decimais',
+                numeros: [3.5, 1.2, 4.8, 2.1, 3.9],
+                descricao: 'Números decimais'
+            },
+            {
+                tipo: 'decimais',
+                numeros: [0.75, 0.5, 0.9, 0.25, 0.6],
+                descricao: 'Números decimais'
+            },
+            // Mundo 3: Frações simples
+            {
+                tipo: 'fracoes',
+                numeros: ['1/2', '3/4', '1/4', '2/3', '1/3'],
+                valoresNumericos: [0.5, 0.75, 0.25, 0.667, 0.333],
+                descricao: 'Frações simples'
+            },
+            {
+                tipo: 'fracoes',
+                numeros: ['2/5', '3/5', '1/5', '4/5', '1/2'],
+                valoresNumericos: [0.4, 0.6, 0.2, 0.8, 0.5],
+                descricao: 'Frações simples'
+            },
+            // Mundo 4: Números negativos
+            {
+                tipo: 'negativos',
+                numeros: [-5, -12, -3, -8, -1],
+                descricao: 'Números negativos'
+            },
+            {
+                tipo: 'negativos',
+                numeros: [-15, -7, -20, -10, -3],
+                descricao: 'Números negativos'
+            },
+            // Mundo 5: Mistos (inteiros e decimais)
+            {
+                tipo: 'mistos',
+                numeros: [5, 2.5, 8, 1.3, 6],
+                descricao: 'Números inteiros e decimais'
+            },
+            {
+                tipo: 'mistos',
+                numeros: [10, 3.7, 7, 5.2, 9],
+                descricao: 'Números inteiros e decimais'
+            }
+        ];
+        
+        return niveis;
+    }
+
+    let audioCtx = null;
+    function getAudio() {
+        if (!audioCtx) audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+    }
+    function playTone(freq, dur, type = 'sine', vol = 0.2) {
+        try {
+            const ctx = getAudio();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type; osc.frequency.value = freq; gain.gain.value = vol;
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(ctx.currentTime); osc.stop(ctx.currentTime + dur);
+        } catch (_) {}
+    }
+    function playCorrect() { playTone(523, 0.1); setTimeout(() => playTone(659, 0.1), 120); setTimeout(() => playTone(784, 0.15), 240); }
+    function playWrong() { playTone(280, 0.3, 'sawtooth', 0.15); }
+    function playClick() { playTone(880, 0.05, 'sine', 0.1); }
+
+    function showModal(title, msg, onConfirm = null, onCancel = null) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalMessage').textContent = msg;
+        
+        const confirmBtn = document.getElementById('modalConfirmBtn');
+        const cancelBtn = document.getElementById('modalCancelBtn');
+        
+        const newConfirmBtn = confirmBtn.cloneNode(true);
+        const newCancelBtn = cancelBtn.cloneNode(true);
+        confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+        cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
+        
+        newConfirmBtn.onclick = () => { closeModal(); if (onConfirm) onConfirm(); };
+        newCancelBtn.onclick = () => { closeModal(); if (onCancel) onCancel(); };
+        
+        document.getElementById('customModal').classList.add('show');
+        if(!onCancel) newCancelBtn.style.display = 'none';
+        else newCancelBtn.style.display = 'inline-block';
+    }
+
+    function closeModal() {
+        document.getElementById('customModal').classList.remove('show');
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        
+        const btnVoltar = document.getElementById('btnVoltar');
+        if (screenId === 'screen-welcome') {
+            btnVoltar.style.display = 'none';
+        } else {
+            btnVoltar.style.display = 'inline-block';
+        }
+    }
+
+    async function init() {
+        await carregarDadosAluno();
+    }
+
+    async function carregarDadosAluno() {
+        if (!ALUNO_ID || !TURMA_ID) {
+            document.getElementById('alunoInfo').innerHTML = '👤 Modo Teste';
+            return;
+        }
+        try {
+            const headers = { 
+                'apikey': SUPABASE_KEY, 
+                'Authorization': `Bearer ${AUTH_TOKEN}`
+            };
+            
+            const resp = await fetch(`${SUPABASE_URL}/rest/v1/alunos?id=eq.${ALUNO_ID}&select=nome_aluno`, {
+                headers: headers
+            });
+            const data = await resp.json();
+            if (data && data[0]?.nome_aluno) {
+                nomeAluno = data[0].nome_aluno;
+                document.getElementById('alunoInfo').innerHTML = `👤 ${nomeAluno}`;
+            }
+        } catch(e) {
+            console.error('Erro ao carregar aluno:', e);
+        }
+    }
+
+    async function iniciarAtividade() {
+        getAudio();
+        playClick();
+        
+        niveisAtivos = gerarNiveis();
+        niveisAtivos.forEach((nivel, index) => {
+            nivel.id = `nivel_${index + 1}`;
+            tentativasPorNivel[nivel.id] = 0;
+            statusNivel[nivel.id] = 'pendente';
+        });
+
+        detalhesErrosAtividade = [];
+        nivelAtual = 0;
+        acertos = 0; puladas = 0; erros = 0;
+        
+        document.getElementById('totalCount').textContent = niveisAtivos.length;
+        document.getElementById('stat-total').textContent = niveisAtivos.length;
+        
+        showScreen('screen-activity');
+        renderizarNivelAtual();
+    }
+
+    function renderizarNivelAtual() {
+        const nivel = niveisAtivos[nivelAtual];
+        const container = document.getElementById('activity-container');
+        
+        document.getElementById('currentLevel').textContent = nivelAtual + 1;
+        atualizarProgresso();
+        
+        // Embaralhar números para apresentação inicial
+        const numerosEmbaralhados = [...nivel.numeros].sort(() => Math.random() - 0.5);
+        
+        let numerosHTML = '';
+        numerosEmbaralhados.forEach((num, index) => {
+            const displayNum = typeof num === 'string' ? num : num;
+            numerosHTML += `
+                <div class="number-card" draggable="true" data-value="${num}" data-index="${index}">
+                    <span class="order-indicator">${index + 1}º</span>
+                    ${displayNum}
+                </div>
+            `;
+        });
+        
+        container.innerHTML = `
+            <div class="activity-block">
+                <div class="activity-title">Nível ${nivelAtual + 1} - ${nivel.descricao}</div>
+                <div class="instruction">✏️ Arraste os números para organizá-los em ordem CRESCENTE (do menor para o maior). O menor número deve ficar no topo.</div>
+                <div class="numbers-container" id="numbersContainer">
+                    ${numerosHTML}
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="verificarOrdem('${nivel.id}')">✅ Verificar Ordem</button>
+                    <button class="btn btn-skip" id="btn-pular-${nivel.id}" onclick="solicitarPular('${nivel.id}')">⏭️ Pular</button>
+                </div>
+                <div id="feedback-${nivel.id}" class="feedback-box"></div>
+                <div id="numberLinesSection-${nivel.id}" class="number-lines-section"></div>
+            </div>
+        `;
+        
+        setupDragAndDrop();
+        document.getElementById('btn-next').style.display = 'none';
+    }
+
+    function setupDragAndDrop() {
+        const container = document.getElementById('numbersContainer');
+        let draggedElement = null;
+        
+        container.addEventListener('dragstart', (e) => {
+            if (e.target.classList.contains('number-card')) {
+                draggedElement = e.target;
+                e.target.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+            }
+        });
+        
+        container.addEventListener('dragend', (e) => {
+            if (e.target.classList.contains('number-card')) {
+                e.target.classList.remove('dragging');
+            }
+        });
+        
+        container.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        });
+        
+        container.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (draggedElement && e.target.classList.contains('number-card') && e.target !== draggedElement) {
+                const allCards = Array.from(container.children);
+                const draggedIndex = allCards.indexOf(draggedElement);
+                const targetIndex = allCards.indexOf(e.target);
+                
+                if (draggedIndex < targetIndex) {
+                    container.insertBefore(draggedElement, e.target.nextSibling);
+                } else {
+                    container.insertBefore(draggedElement, e.target);
+                }
+                
+                updateOrderIndicators();
+            }
+        });
+        
+        // Suporte para touch (mobile)
+        let touchStartY = 0;
+        let touchElement = null;
+        
+        container.addEventListener('touchstart', (e) => {
+            if (e.target.classList.contains('number-card')) {
+                touchElement = e.target;
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+        
+        container.addEventListener('touchmove', (e) => {
+            if (touchElement) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const elementBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+                
+                if (elementBelow && elementBelow.classList.contains('number-card') && elementBelow !== touchElement) {
+                    const allCards = Array.from(container.children);
+                    const touchIndex = allCards.indexOf(touchElement);
+                    const belowIndex = allCards.indexOf(elementBelow);
+                    
+                    if (touchIndex < belowIndex) {
+                        container.insertBefore(touchElement, elementBelow.nextSibling);
+                    } else {
+                        container.insertBefore(touchElement, elementBelow);
+                    }
+                    
+                    updateOrderIndicators();
+                }
+            }
+        }, { passive: false });
+        
+        container.addEventListener('touchend', () => {
+            touchElement = null;
+        });
+    }
+
+    function updateOrderIndicators() {
+        const cards = document.querySelectorAll('.number-card');
+        cards.forEach((card, index) => {
+            const indicator = card.querySelector('.order-indicator');
+            if (indicator) {
+                indicator.textContent = `${index + 1}º`;
+            }
+        });
+    }
+
+    function obterValorNumerico(valor) {
+        if (typeof valor === 'number') return valor;
+        if (typeof valor === 'string' && valor.includes('/')) {
+            const partes = valor.split('/');
+            return parseFloat(partes[0]) / parseFloat(partes[1]);
+        }
+        return parseFloat(valor);
+    }
+
+    function formatarNumero(valor) {
+        if (typeof valor === 'string' && valor.includes('/')) {
+            return valor;
+        }
+        const num = parseFloat(valor);
+        if (Number.isInteger(num)) {
+            return num.toString();
+        }
+        return num.toFixed(2).replace(/\.?0+$/, '');
+    }
+
+    function criarRetaNumerica(titulo, numeros, tipo) {
+        if (numeros.length === 0) return '';
+        
+        const valoresNumericos = numeros.map(obterValorNumerico);
+        const min = Math.min(...valoresNumericos);
+        const max = Math.max(...valoresNumericos);
+        const range = max - min || 1;
+        
+        let pontosHTML = '';
+        numeros.forEach((num, index) => {
+            const valorNum = obterValorNumerico(num);
+            const posicao = ((valorNum - min) / range) * 100;
+            const displayNum = formatarNumero(num);
+            
+            pontosHTML += `
+                <div class="number-point ${tipo}" style="left: ${posicao}%;">
+                    <span class="number-point-label">${index + 1}º</span>
+                    ${displayNum}
+                </div>
+            `;
+        });
+        
+        return `
+            <div class="number-line-container">
+                <div class="number-line-label">${titulo}</div>
+                <div class="number-line">
+                    <div class="number-line-axis"></div>
+                    <div class="number-line-arrow-left"></div>
+                    <div class="number-line-arrow-right"></div>
+                    ${pontosHTML}
+                </div>
+            </div>
+        `;
+    }
+
+    function verificarOrdem(nivelId) {
+        getAudio();
+        const nivel = niveisAtivos.find(n => n.id === nivelId);
+        if (!nivel || statusNivel[nivelId] === 'acerto' || statusNivel[nivelId] === 'pulada') return;
+
+        tentativasPorNivel[nivelId]++;
+        
+        const cards = Array.from(document.querySelectorAll('.number-card'));
+        const ordemAtual = cards.map(card => {
+            const valor = card.getAttribute('data-value');
+            return valor;
+        });
+        
+        const ordemCorreta = [...nivel.valoresNumericos || nivel.numeros].sort((a, b) => obterValorNumerico(a) - obterValorNumerico(b));
+        
+        const valoresAtuais = ordemAtual.map(obterValorNumerico);
+        const valoresCorretos = ordemCorreta.map(obterValorNumerico);
+        
+        const estaCorreta = valoresAtuais.every((val, idx) => Math.abs(val - valoresCorretos[idx]) < 0.001);
+        
+        salvarRespostaBanco(nivelId, JSON.stringify(ordemAtual), estaCorreta);
+
+        // Mostrar retas numéricas
+        mostrarRetasNumericas(nivelId, ordemAtual, ordemCorreta, estaCorreta);
+
+        if (estaCorreta) {
+            statusNivel[nivelId] = 'acerto';
+            acertos++;
+            
+            cards.forEach(card => card.classList.add('correct'));
+            
+            const feedbackEl = document.getElementById(`feedback-${nivelId}`);
+            feedbackEl.className = 'feedback-box show success';
+            
+            const estrelas = tentativasPorNivel[nivelId] === 1 ? '⭐⭐⭐' : tentativasPorNivel[nivelId] <= 3 ? '⭐⭐' : '⭐';
+            feedbackEl.textContent = `✅ Perfeito! Ordem correta! ${estrelas}`;
+            
+            playCorrect();
+            document.getElementById(`btn-pular-${nivelId}`).style.display = 'none';
+            document.getElementById('btn-next').style.display = 'inline-block';
+            atualizarProgresso();
+        } else {
+            statusNivel[nivelId] = 'erro';
+            erros++;
+            
+            cards.forEach(card => card.classList.add('incorrect'));
+            setTimeout(() => {
+                cards.forEach(card => card.classList.remove('incorrect'));
+            }, 1500);
+            
+            const feedbackEl = document.getElementById(`feedback-${nivelId}`);
+            feedbackEl.className = 'feedback-box show error';
+            feedbackEl.textContent = `❌ Ordem incorreta. Observe as retas numéricas abaixo para comparar! (${tentativasPorNivel[nivelId]}ª tentativa)`;
+            
+            playWrong();
+            
+            detalhesErrosAtividade.push({
+                pergunta: `Ordenar: ${nivel.numeros.join(', ')}`,
+                resposta: JSON.stringify(ordemAtual),
+                respostaCorreta: JSON.stringify(ordemCorreta),
+                explicacaoErro: 'Os números não estão em ordem crescente. Compare sua resposta com a ordem correta nas retas numéricas.'
+            });
+        }
+    }
+
+    function mostrarRetasNumericas(nivelId, ordemAluno, ordemCorreta, estaCorreta) {
+        const section = document.getElementById(`numberLinesSection-${nivelId}`);
+        
+        let html = '<div class="number-line-title">📏 Comparação Visual - Retas Numéricas</div>';
+        
+        // Reta do aluno
+        html += criarRetaNumerica('Sua Resposta:', ordemAluno, estaCorreta ? 'correct' : 'student');
+        
+        // Se errou, mostrar também a reta correta
+        if (!estaCorreta) {
+            html += criarRetaNumerica('Ordem Correta:', ordemCorreta, 'correct');
+            
+            // Legenda
+            html += `
+                <div class="comparison-legend">
+                    <div class="legend-item">
+                        <div class="legend-dot student"></div>
+                        <span>Sua resposta</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot correct"></div>
+                        <span>Resposta correta</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        section.innerHTML = html;
+        section.classList.add('show');
+        
+        // Scroll suave para as retas
+        setTimeout(() => {
+            section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 300);
+    }
+
+    function solicitarPular(nivelId) {
+        showModal(
+            'Pular Nível', 
+            'Tem certeza que deseja pular este nível? Ele contará como não resolvido.',
+            () => executarPular(nivelId),
+            null
+        );
+    }
+
+    function executarPular(nivelId) {
+        getAudio();
+        playClick();
+        statusNivel[nivelId] = 'pulada';
+        puladas++;
+        
+        const nivel = niveisAtivos.find(n => n.id === nivelId);
+        
+        if (nivel) {
+            detalhesErrosAtividade.push({
+                pergunta: `Ordenar: ${nivel.numeros.join(', ')}`,
+                resposta: 'Pulado',
+                respostaCorreta: 'Não respondido',
+                explicacaoErro: 'Nível pulado pelo aluno.'
+            });
+        }
+        
+        document.getElementById(`btn-pular-${nivelId}`).style.display = 'none';
+        
+        const feedbackEl = document.getElementById(`feedback-${nivelId}`);
+        feedbackEl.className = 'feedback-box show info';
+        feedbackEl.textContent = '⏭️ Nível pulado.';
+        
+        salvarRespostaBanco(nivelId, 'Pulado', false);
+        atualizarProgresso();
+        document.getElementById('btn-next').style.display = 'inline-block';
+    }
+
+    function proximoNivel() {
+        getAudio();
+        playClick();
+        nivelAtual++;
+        
+        if (nivelAtual >= niveisAtivos.length) {
+            finalizarAtividade();
+        } else {
+            renderizarNivelAtual();
+        }
+    }
+
+    function solicitarEncerramento() {
+        const msg = `Resumo até o momento:\n\n✅ Acertos: ${acertos}\n⏭️ Puladas: ${puladas}\n❌ Erros: ${erros}\n\nDeseja realmente encerrar e salvar seus resultados?`;
+        showModal('Encerrar Atividade', msg, () => finalizarAtividade(), null);
+    }
+
+    function solicitarVoltar() {
+        const msg = `Deseja realmente voltar ao sistema?\n\nSeus resultados até o momento serão salvos.`;
+        showModal('Voltar ao Sistema', msg, async () => {
+            await salvarResultadoFinal(acertos, puladas);
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = 'https://sacisabido.com.br';
+            }
+        }, null);
+    }
+
+    async function finalizarAtividade() {
+        await salvarResultadoFinal(acertos, puladas);
+        
+        document.getElementById('stat-acertos').textContent = acertos;
+        document.getElementById('stat-puladas').textContent = puladas;
+        document.getElementById('stat-erros').textContent = erros;
+        
+        showScreen('screen-final');
+    }
+
+    async function salvarRespostaBanco(nivelId, respostaTexto, correta) {
+        if (!ALUNO_ID || !JOGO_ID) return;
+        
+        const headers = {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${AUTH_TOKEN}`,
+            'Prefer': 'return=minimal'
+        };
+        
+        const dados = {
+            avaliacao_id: null,
+            aluno_id: ALUNO_ID,
+            questao_id: nivelId,
+            alternativa_id: null,
+            letra_resposta: null,
+            correta: correta,
+            tempo_resposta: 0,
+            resposta_texto: respostaTexto,
+            erro_identificado: correta ? null : 'Resposta incorreta ou pulada',
+            tentativa_numero: tentativasPorNivel[nivelId] || 1
+        };
+        
+        try {
+            await fetch(`${SUPABASE_URL}/rest/v1/respostas`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify(dados)
+            });
+        } catch (e) {
+            console.error('Erro ao salvar resposta:', e);
+        }
+    }
+
+    async function salvarResultadoFinal(acertos, puladas) {
+        if (!ALUNO_ID || !JOGO_ID) return;
+        
+        const headers = {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+        };
+        
+        const dados = {
+            aluno_id: ALUNO_ID,
+            jogo_id: JOGO_ID,
+            turma_id: TURMA_ID || null,
+            acertos: acertos,
+            erros: niveisAtivos.length - acertos - puladas,
+            habilidade_bncc: 'EF06MA03',
+            tempo_segundos: 0,
+            total_questoes: niveisAtivos.length,
+            detalhes_erros: detalhesErrosAtividade
+        };
+        
+        try {
+            await fetch(`${SUPABASE_URL}/rest/v1/resultados`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify(dados)
+            });
+        } catch (e) {
+            console.error('Erro ao salvar resultado final:', e);
+        }
+    }
+
+    function atualizarProgresso() {
+        const pct = ((nivelAtual + 1) / niveisAtivos.length) * 100;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    init();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Em Ordem - Atividade de Ordenação | Saci Sabido</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, Helvetica, sans-serif; }
+        body { background: #e8edf2; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        .container {
+            max-width: 1100px; width: 100%; background: #ffffff; border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); padding: 35px 35px 25px;
+            border-top: 6px solid #007b9e; margin-bottom: 30px;
+        }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        h1 { font-size: 26px; color: #1c2a36; font-weight: 600; flex: 1; }
+        .aluno-info { background: #e3f2fd; padding: 10px 20px; border-radius: 20px; font-weight: 600; color: #007b9e; }
+        .btn-back { 
+            padding: 8px 18px; border: none; border-radius: 20px; 
+            background: #757575; color: #fff; font-weight: 600; 
+            cursor: pointer; font-size: 13px; transition: 0.2s;
+        }
+        .btn-back:hover { background: #616161; }
+        .progress-info { display: flex; justify-content: space-between; align-items: center; background: #f5f8fa; padding: 12px 20px; border-radius: 8px; margin-bottom: 30px; }
+        .progress-bar { width: 70%; height: 10px; background: #e0e6ed; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #2e7d32; width: 0%; transition: width 0.3s; }
+        .progress-text { font-weight: 600; color: #1a2a3a; }
+        
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .welcome-box, .results-box { text-align: center; padding: 40px 20px; }
+        .welcome-box h2, .results-box h2 { font-size: 28px; color: #0b2a41; margin-bottom: 20px; }
+        .welcome-box p, .results-box p { font-size: 16px; color: #3d5166; line-height: 1.6; margin-bottom: 15px; }
+        .descriptor { background: #fffde7; padding: 15px; border-radius: 8px; border-left: 4px solid #f9a825; margin: 20px 0; text-align: left; }
+        
+        .activity-block { background: #fafcff; border: 1px solid #dde3e9; border-radius: 10px; padding: 25px 28px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02); }
+        .activity-title { font-size: 20px; font-weight: 700; color: #0b2a41; margin-bottom: 4px; }
+        .instruction { font-size: 16px; color: #3d5166; margin-bottom: 15px; font-style: italic; border-left: 4px solid #f9a825; padding-left: 14px; background: #fffde7; padding: 8px 16px; border-radius: 4px; }
+        
+        .numbers-container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+            margin: 20px auto; 
+            max-width: 500px;
+        }
+        
+        .number-card {
+            background: #ffffff;
+            border: 3px solid #007b9e;
+            border-radius: 10px;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            cursor: grab;
+            transition: all 0.2s;
+            user-select: none;
+            position: relative;
+        }
+        
+        .number-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 158, 0.2);
+        }
+        
+        .number-card.dragging {
+            opacity: 0.5;
+            cursor: grabbing;
+        }
+        
+        .number-card.correct {
+            border-color: #2e7d32;
+            background: #e8f5e9;
+        }
+        
+        .number-card.incorrect {
+            border-color: #c62828;
+            background: #fbeaea;
+        }
+        
+        .order-indicator {
+            position: absolute;
+            left: -35px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            font-weight: 700;
+            color: #007b9e;
+        }
+        
         .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 5px 0; justify-content: center; }
         .btn { padding: 10px 28px; border: none; border-radius: 30px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; background: #e9edf4; color: #1a2a3a; }
         .btn-success { background: #2e7d32; color: #fff; }
