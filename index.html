@@ -82,9 +82,6 @@
         .text-center { text-align: center; }
         .mt-2 { margin-top: 8px; }
         .mt-3 { margin-top: 12px; }
-        .border-t { border-top: 1px solid #cbd5e1; }
-        .font-bold { font-weight: bold; }
-        .text-2xl { font-size: 22px; }
         
         /* Estilos específicos da atividade Em Ordem */
         .numbers-container { 
@@ -173,7 +170,7 @@
             • Clique em "Verificar Ordem" para testar sua resposta.<br>
             • Após verificar, veja as retas numéricas comparativas!<br>
             • Acerte na primeira tentativa para ganhar mais estrelas.<br>
-            • Use SAIR para voltar ao sistema.
+            • Use SAIR para voltar ao sistema (seu progresso será salvo).
         </div>
         <button id="btnIniciar">🚀 COMEÇAR</button>
         <div id="statusConexao" class="text-sm text-center mt-3"></div>
@@ -472,9 +469,16 @@
         } catch (e) { console.error('Erro ao salvar resposta:', e); }
     }
 
+    // ✅ CORREÇÃO: Função assíncrona que espera o salvamento antes de prosseguir
     async function salvarResultado() {
-        if (modoTeste) { document.getElementById('msgSalvo').innerHTML = '🔧 Modo teste - dados não salvos'; return; }
-        if (!alunoId || !jogoId) { document.getElementById('msgSalvo').innerHTML = '⚠️ Parâmetros ausentes - não salvo'; return; }
+        if (modoTeste) { 
+            document.getElementById('msgSalvo').innerHTML = '🔧 Modo teste - dados não salvos'; 
+            return; 
+        }
+        if (!alunoId || !jogoId) { 
+            document.getElementById('msgSalvo').innerHTML = '⚠️ Parâmetros ausentes - não salvo'; 
+            return; 
+        }
         
         const dados = {
             aluno_id: alunoId, jogo_id: jogoId, turma_id: turmaId,
@@ -483,10 +487,19 @@
             detalhes_erros: detalhesErrosAtividade.slice(0, 20)
         };
         
-        const { error } = await supabaseClient.from('resultados').insert([dados]);
-        const msgDiv = document.getElementById('msgSalvo');
-        if (error) { msgDiv.innerHTML = `❌ Erro: ${error.message}`; console.error(error); }
-        else { msgDiv.innerHTML = '✅ Pontuação registrada!'; }
+        try {
+            const { error } = await supabaseClient.from('resultados').insert([dados]);
+            const msgDiv = document.getElementById('msgSalvo');
+            if (error) { 
+                msgDiv.innerHTML = `❌ Erro: ${error.message}`; 
+                console.error(error); 
+            } else { 
+                msgDiv.innerHTML = '✅ Pontuação registrada!'; 
+            }
+        } catch (error) {
+            const msgDiv = document.getElementById('msgSalvo');
+            if(msgDiv) { msgDiv.innerHTML = '❌ Erro de conexão'; msgDiv.style.color = '#dc2626'; }
+        }
     }
 
     function calcularEstrelas() {
@@ -504,9 +517,13 @@
         }
     }
 
-    function finalizarJogo() {
+    async function finalizarJogo() {
         if (finalizando) return;
         finalizando = true;
+        
+        // Salva primeiro e espera
+        await salvarResultado();
+        
         document.getElementById('telaJogo').classList.add('hidden');
         document.getElementById('telaFinal').classList.remove('hidden');
         document.getElementById('finalPontos').textContent = acertos * 100;
@@ -514,25 +531,34 @@
         document.getElementById('totalQuestoesFinal').textContent = niveisAtivos.length;
         exibirEstrelas(calcularEstrelas());
         falar(`Parabéns! Você completou com ${acertos} acertos.`);
-        salvarResultado();
     }
 
-    // ========== FUNÇÕES DE NAVEGAÇÃO (COPIADAS DO EXEMPLO) ==========
-    function fecharAba() {
-        window.close();
-        setTimeout(() => {
-            const msgDiv = document.getElementById('mensagemAba');
-            if (msgDiv) {
-                msgDiv.innerHTML = "⚠️ Seu navegador não permitiu fechar esta aba automaticamente. Por favor, feche manualmente (clique no X da aba).";
-                msgDiv.style.color = "#dc2626";
-            }
-        }, 200);
-    }
-
-    function sairJogo() {
+    // ✅ CORREÇÃO: Sai apenas após confirmar o salvamento
+    async function sairJogo() {
         if (confirm("Deseja realmente sair? Seu progresso será salvo.")) {
-            salvarResultado();
-            fecharAba();
+            // Mostra indicador visual de salvamento
+            const btnSair = document.getElementById('btnSairJogo');
+            const textoOriginal = btnSair.textContent;
+            btnSair.textContent = '💾 Salvando...';
+            btnSair.disabled = true;
+            
+            // Aguarda o salvamento
+            await salvarResultado();
+            
+            // Pequeno delay para garantir que o usuário veja a confirmação
+            await new Promise(r => setTimeout(r, 500));
+            
+            // Agora sim fecha a aba
+            window.close();
+            setTimeout(() => {
+                const msgDiv = document.getElementById('mensagemAba');
+                if (msgDiv) {
+                    msgDiv.innerHTML = "⚠️ Seu navegador não permitiu fechar esta aba automaticamente. Por favor, feche manualmente.";
+                    msgDiv.style.color = "#dc2626";
+                }
+                btnSair.textContent = textoOriginal;
+                btnSair.disabled = false;
+            }, 200);
         }
     }
 
@@ -557,7 +583,16 @@
         document.getElementById('telaInicial').classList.remove('hidden');
         finalizando = false;
     };
-    document.getElementById('btnFecharAba').onclick = fecharAba;
+    document.getElementById('btnFecharAba').onclick = () => {
+        window.close();
+        setTimeout(() => {
+            const msgDiv = document.getElementById('mensagemAba');
+            if (msgDiv) {
+                msgDiv.innerHTML = "⚠️ Seu navegador não permitiu fechar esta aba automaticamente. Por favor, feche manualmente.";
+                msgDiv.style.color = "#dc2626";
+            }
+        }, 200);
+    };
 
     // Status de conexão
     const statusDiv = document.getElementById('statusConexao');
