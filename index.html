@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Saci Sabido - Em Ordem</title>
     <style>
+        /* === DESIGN BASEADO NO EXEMPLO DO CAÇA-PALAVRAS === */
         * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
 
         body {
@@ -187,7 +188,7 @@
             100% { background-position: 200% 0%; }
         }
 
-        /* === ESTILOS DA ATIVIDADE EM ORDEM === */
+        /* === ESTILOS ESPECÍFICOS DA ATIVIDADE EM ORDEM === */
         .numbers-container { 
             display: flex; 
             flex-direction: column; 
@@ -446,7 +447,7 @@
         }
         .feedback-sucesso { background: #bbf7d0; color: #166534; }
         .feedback-erro { background: #fee2e2; color: #991b1b; }
-        .hidden { display: none; }
+        .hidden { display: none !important; }
         .text-sm { font-size: 14px; }
         .text-center { text-align: center; }
         .mt-2 { margin-top: 8px; }
@@ -561,7 +562,7 @@
         <div class="painel">
             <div class="card"><span>NÍVEL</span><span id="nivel">1</span></div>
             <div class="card"><span>PONTOS</span><span id="pontos">0</span></div>
-            <div class="card"><span>ENCONTRADOS</span><span id="encontradas">0/10</span></div>
+            <div class="card"><span>ACERTOS</span><span id="acertosDisplay">0/10</span></div>
         </div>
 
         <div class="progress-bar">
@@ -702,7 +703,7 @@
         let pontosHTML = '';
         
         numeros.forEach((num, index) => {
-            // ✅ CORREÇÃO: Posição uniforme baseada na ordem de arrasto, não no valor
+            // ✅ CORREÇÃO: Posição uniforme baseada na ordem de arrasto
             const posicao = (index / (total - 1)) * 100;
             const displayNum = formatarNumero(num);
             
@@ -732,7 +733,7 @@
         const container = document.getElementById('activity-container');
         
         document.getElementById('nivel').textContent = nivelAtual + 1;
-        document.getElementById('encontradas').textContent = `${acertos}/${niveisAtivos.length}`;
+        document.getElementById('acertosDisplay').textContent = `${acertos}/${niveisAtivos.length}`;
         const pct = ((nivelAtual + 1) / niveisAtivos.length) * 100;
         document.getElementById('progressFill').style.width = `${pct}%`;
         
@@ -1013,13 +1014,24 @@
         salvarResultadoFinal();
     }
 
+    // ✅ FUNÇÃO CORRIGIDA: Agora usa os IDs corretos e inicia tudo
     function iniciarAtividade() {
         getAudio(); playClick();
+        
         niveisAtivos = gerarNiveis();
-        niveisAtivos.forEach((n, i) => { n.id = `nivel_${i+1}`; tentativasPorNivel[n.id] = 0; statusNivel[n.id] = 'pendente'; });
+        niveisAtivos.forEach((n, i) => { 
+            n.id = `nivel_${i+1}`; 
+            tentativasPorNivel[n.id] = 0; 
+            statusNivel[n.id] = 'pendente'; 
+        });
         
-        detalhesErrosAtividade = []; nivelAtual = 0; acertos = 0; puladas = 0; erros = 0;
+        detalhesErrosAtividade = []; 
+        nivelAtual = 0; 
+        acertos = 0; 
+        puladas = 0; 
+        erros = 0;
         
+        // Troca de tela garantida
         document.getElementById('telaInicial').classList.add('hidden');
         document.getElementById('telaAtividade').classList.remove('hidden');
         document.getElementById('telaFinal').classList.add('hidden');
@@ -1036,12 +1048,12 @@
         }
     }
 
-    // ✅ CORREÇÃO: Redirecionamento seguro para o site principal
+    // ✅ CORREÇÃO: Redirecionamento seguro
     function voltarParaLista() {
         window.location.href = 'https://sacisabido.com.br';
     }
 
-    // Inicialização
+    // Inicialização dos eventos
     document.getElementById('btnIniciar').onclick = iniciarAtividade;
     document.getElementById('btnSair').onclick = sairAtividade;
     document.getElementById('btnConcluir').onclick = () => { if(confirm("Concluir agora?")) finalizarAtividade(); };
